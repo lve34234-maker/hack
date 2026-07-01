@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox External Executor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Roblox External Executor</h1>
+    <button id="flyButton">Fly</button>
+    <button id="noClipButton">No Clip</button>
+    <button id="espButton">ESP</button>
+    <button id="aimbotButton">Aimbot</button>
+    <button id="hitboxButton">Hitbox</button>
+    <button id="speedButton">Speed</button>
+    <button id="jumpButton">Jump Power</button>
+    <button id="walkButton">Walk Speed</button>
+    <button id="gravityButton">Gravity</button>
+    <button id="damageButton">Damage</button>
+    <button id="auraButton">Kill Aura</button>
+
+    <script>
+        document.getElementById('flyButton').addEventListener('click', function() {
+            fetch('/fly')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('noClipButton').addEventListener('click', function() {
+            fetch('/noClip')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('espButton').addEventListener('click', function() {
+            fetch('/esp')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('aimbotButton').addEventListener('click', function() {
+            fetch('/aimbot')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('hitboxButton').addEventListener('click', function() {
+            fetch('/hitbox')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('speedButton').addEventListener('click', function() {
+            fetch('/speed')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('jumpButton').addEventListener('click', function() {
+            fetch('/jump')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('walkButton').addEventListener('click', function() {
+            fetch('/walk')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('gravityButton').addEventListener('click', function() {
+            fetch('/gravity')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('damageButton').addEventListener('click', function() {
+            fetch('/damage')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+
+        document.getElementById('auraButton').addEventListener('click', function() {
+            fetch('/aura')
+                .then(response => response.text())
+                .then(data => {
+                    alert(data);
+                });
+        });
+    </script>
+
+    <script>
+        const express = require('express');
+        const app = express();
+        const port = 3000;
+
+        app.get('/fly', (req, res) => {
+            // 플라이 기능 활성화/비활성화
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 플라이 기능 활성화/비활성화
+            const flyAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const flyBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, flyAddress, flyBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const isFlying = flyBuffer[0] === 1;
+                flyBuffer[0] = isFlying ? 0 : 1;
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, flyAddress, flyBuffer, 1, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(isFlying ? '플라이 기능 비활성화' : '플라이 기능 활성화');
+                });
+            });
+        });
+
+        app.get('/noClip', (req, res) => {
+            // 노클립 기능 활성화/비활성화
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 노클립 기능 활성화/비활성화
+            const noClipAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const noClipBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, noClipAddress, noClipBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const isNoClip = noClipBuffer[0] === 1;
+                noClipBuffer[0] = isNoClip ? 0 : 1;
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, noClipAddress, noClipBuffer, 1, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(isNoClip ? '노클립 기능 비활성화' : '노클립 기능 활성화');
+                });
+            });
+        });
+
+        app.get('/esp', (req, res) => {
+            // ESP 기능 활성화/비활성화
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // ESP 기능 활성화/비활성화
+            const espAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const espBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, espAddress, espBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const isESP = espBuffer[0] === 1;
+                espBuffer[0] = isESP ? 0 : 1;
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, espAddress, espBuffer, 1, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(isESP ? 'ESP 기능 비활성화' : 'ESP 기능 활성화');
+                });
+            });
+        });
+
+        app.get('/aimbot', (req, res) => {
+            // 에임핵 기능 활성화/비활성화
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 에임핵 기능 활성화/비활성화
+            const aimbotAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const aimbotBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, aimbotAddress, aimbotBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const isAimbot = aimbotBuffer[0] === 1;
+                aimbotBuffer[0] = isAimbot ? 0 : 1;
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, aimbotAddress, aimbotBuffer, 1, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(isAimbot ? '에임핵 기능 비활성화' : '에임핵 기능 활성화');
+                });
+            });
+        });
+
+        app.get('/hitbox', (req, res) => {
+            // 히트박스 조작 기능 활성화/비활성화
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 히트박스 조작 기능 활성화/비활성화
+            const hitboxAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const hitboxBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, hitboxAddress, hitboxBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const isHitbox = hitboxBuffer[0] === 1;
+                hitboxBuffer[0] = isHitbox ? 0 : 1;
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, hitboxAddress, hitboxBuffer, 1, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(isHitbox ? '히트박스 조작 기능 비활성화' : '히트박스 조작 기능 활성화');
+                });
+            });
+        });
+
+        app.get('/speed', (req, res) => {
+            // 플라이 속도 조절
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 플라이 속도 조절
+            const speedAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const speedBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, speedAddress, speedBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const currentSpeed = speedBuffer.readInt32LE(0);
+                const newSpeed = currentSpeed === 100 ? 200 : 100; // 속도 조절
+                speedBuffer.writeInt32LE(newSpeed, 0);
+                const writeProcessMemory = require('write-process-memory');
+                writeProcessMemory(process, speedAddress, speedBuffer, 4, (err, bytesWritten) => {
+                    if (err) {
+                        res.send('메모리 쓰기 실패');
+                        return;
+                    }
+                    res.send(`플라이 속도 ${newSpeed}으로 설정`);
+                });
+            });
+        });
+
+        app.get('/jump', (req, res) => {
+            // 점프 파워 조절
+            const processes = require('child_process').execSync('tasklist | findstr RobloxPlayerBeta').toString().split('\n');
+            if (processes.length === 0) {
+                res.send('로블록스 프로세스를 찾을 수 없습니다.');
+                return;
+            }
+
+            const process = processes[0].split(/\s+/)[1];
+            const baseAddress = parseInt(process.split(':')[1], 16);
+
+            // 점프 파워 조절
+            const jumpAddress = baseAddress + 0x123456; // 실제 주소로 변경 필요
+            const jumpBuffer = new Buffer([0]);
+            const readProcessMemory = require('read-process-memory');
+            readProcessMemory(process, jumpAddress, jumpBuffer, 1, (err, bytesRead) => {
+                if (err) {
+                    res.send('메모리 읽기 실패');
+                    return;
+                }
+                const currentJumpPower = jumpBuffer.readInt32LE(0);
+                const newJumpPower = currentJumpPower === 50 ? 100 : 50; // 점프 파워 조절
+                jumpBuffer.writeInt32LE(newJumpPower, 0);
